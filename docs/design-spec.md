@@ -83,7 +83,7 @@ Bewusste Festlegungen:
 - **Keine Gehaltsangabe.** Entscheidung des Eigentümers. Hinweis fürs Protokoll: § 9 GlBG verlangt in Österreich in jeder Stellenausschreibung das kollektivvertragliche Mindestentgelt.
 - **`(m/w/d)`** nur bei den drei Erfahrungs-Titeln nötig; die elf Quereinstiegs-Titel sind Tätigkeitsbezeichnungen und schon geschlechtsneutral.
 - **Keine Betriebszahlen** in der Copy (keine Shop-Anzahl, keine Marktanzahl) — ausdrückliche Vorgabe.
-- **Keine Gedankenstriche in der Fließtext-Copy** dieser Seite (Vorgabe: liest sich sonst wie KI-Text). Ausgenommen ist der Titel-Trenner `Karriere &mdash; NEXEM`, der dem Format der übrigen Seiten folgt.
+- **Keine Gedankenstriche auf dieser Seite**, auch nicht im Seitentitel (Vorgabe: liest sich sonst wie KI-Text). Der Titel lautet deshalb `Karriere bei NEXEM` statt wie auf den übrigen Seiten mit `&mdash;` getrennt.
 - **Bewerbung ausschließlich per `mailto:info@nexem.at`**, Betreff je Stelle vorbefüllt. Kein Formular, damit kein Auftragsverarbeiter und keine Ergänzung der Datenschutzerklärung nötig wird.
 
 Nicht umgesetzt: Bewerbungsformular mit Datei-Upload, `JobPosting`-Structured-Data für die Google-Jobbörse, eigene Detailseiten je Stelle.
