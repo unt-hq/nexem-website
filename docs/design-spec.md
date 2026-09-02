@@ -56,6 +56,38 @@ Subtle SVG grain texture overlay (~4% opacity) on `body::before` for depth (disa
 
 Legal info (FN, UID, Firmenbuchgericht, full address) appears **only** in `impressum.html` and `datenschutz.html` — not on the landing page.
 
+## Karriere-Seite (`karriere.html`)
+
+**Hinzugefügt:** 2026-09-02. Eigene Unterseite, kein Bestandteil der Landing-Page. Nav-Eintrag „Karriere" in der Top-Bar beider Seiten.
+
+Aufbau:
+
+1. **Hero (kompakt)** — `.hero--page` überschreibt `min-height` auf 0, damit die Seite nicht wie die Landing-Page eine volle Viewport-Höhe verbrennt. Headline „Wir suchen Köpfe, keine *Lebensläufe*." Darunter `.hero__facts`, eine `<dl>` mit vier Kennzahlen (Offene Stellen · Davon Quereinstieg · Arbeitsort · Start).
+2. **Warum NEXEM** — vier Zellen im bestehenden `.approach-list`-Raster, unverändert wiederverwendet.
+3. **Alle Stellen** — eine einzige Liste über alle 14 Stellen, bewusst nicht in „Quereinstieg" und „mit Erfahrung" getrennt. Die Unterscheidung trägt stattdessen ein Chip. Jede Stelle ist ein natives `<details>`/`<summary>` — kein JavaScript, dadurch tastaturbedienbar, vorlesbar und ohne Ladefehlerzustand. Aufgeklappt zeigt sie zwei Spalten (Quereinstieg) bzw. drei (mit Erfahrung, zusätzlich „Von Vorteil"), gefolgt von Tool-Tags und einem `mailto`-Button mit vorbefülltem Betreff.
+4. **Ablauf** — vier Schritte im `.approach-list`-Raster.
+5. **CTA (dunkel)** + Footer — identisch zur Landing-Page.
+
+Neue Komponenten in `styles.css` (Block `KARRIERE`, ans Dateiende angehängt):
+
+| Klasse | Zweck |
+|---|---|
+| `.hero--page`, `.hero__facts` | kompakter Unterseiten-Hero mit Kennzahlenreihe |
+| `.chips`, `.chip` | Pill-Labels; Varianten `--entry` (Akzent-getönt), `--senior` (ink-gefüllt), `--remote` |
+| `.jobs`, `.jobs__list`, `.job` | Stellenliste; übernimmt das Hover-Muster von `.service` (3px Akzent-Balken links, `padding-left`-Shift), zusätzlich im `[open]`-Zustand |
+| `.job__head/__num/__main/__title/__teaser/__toggle` | Summary-Zeile; `list-style: none` + `::-webkit-details-marker` unterdrückt den Default-Pfeil, `.job__toggle` ersetzt ihn durch einen Kreis mit `+`/`−` |
+| `.job__body/__cols/__foot/__tags` | aufgeklappter Inhalt, `auto-fit minmax(250px, 1fr)` |
+
+Bewusste Festlegungen:
+
+- **Keine Gehaltsangabe.** Entscheidung des Eigentümers. Hinweis fürs Protokoll: § 9 GlBG verlangt in Österreich in jeder Stellenausschreibung das kollektivvertragliche Mindestentgelt.
+- **`(m/w/d)`** nur bei den drei Erfahrungs-Titeln nötig; die elf Quereinstiegs-Titel sind Tätigkeitsbezeichnungen und schon geschlechtsneutral.
+- **Keine Betriebszahlen** in der Copy (keine Shop-Anzahl, keine Marktanzahl) — ausdrückliche Vorgabe.
+- **Keine Gedankenstriche in der Fließtext-Copy** dieser Seite (Vorgabe: liest sich sonst wie KI-Text). Ausgenommen ist der Titel-Trenner `Karriere &mdash; NEXEM`, der dem Format der übrigen Seiten folgt.
+- **Bewerbung ausschließlich per `mailto:info@nexem.at`**, Betreff je Stelle vorbefüllt. Kein Formular, damit kein Auftragsverarbeiter und keine Ergänzung der Datenschutzerklärung nötig wird.
+
+Nicht umgesetzt: Bewerbungsformular mit Datei-Upload, `JobPosting`-Structured-Data für die Google-Jobbörse, eigene Detailseiten je Stelle.
+
 ## Motion
 
 - Page-load: staggered fade-up on hero elements (eyebrow → headline → subhead → CTAs), 80ms stagger, 14px translate, 720ms cubic-bezier(0.2, 0.6, 0.2, 1).
