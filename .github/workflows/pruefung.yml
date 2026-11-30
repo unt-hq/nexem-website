@@ -54,4 +54,4 @@ jobs:
       - name: Interne Links und Dateien vorhanden
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/w/lychee" --offline --no-progress --include-fragments --root-dir "$GITHUB_WORKSPACE" './**/*.html'
+          "$RUNNER_TEMP/w/lychee" --offline --no-progress --include-fragments --index-files index.html --root-dir "$GITHUB_WORKSPACE" './**/*.html'
