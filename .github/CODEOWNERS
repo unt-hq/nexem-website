@@ -1,0 +1,6 @@
+# Die ganze Seite ist kundensichtbar: jede Änderung braucht die Freigabe des Inhabers am PR.
+# Die letzte passende Zeile gewinnt. Zeilen ohne Besitzer nehmen interne Dateien aus.
+*            @tobiasunt
+/CLAUDE.md
+/AGENTS.md
+/docs/
