@@ -126,3 +126,4 @@ Nicht umgesetzt: Bewerbungsformular mit Datei-Upload, `JobPosting`-Structured-Da
 - Multi-language (DE only initially).
 - Analytics / cookie banner (no tracking yet — `datenschutz.html` documents this).
 - Phone number (email only).
+
