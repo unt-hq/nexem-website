@@ -3,7 +3,7 @@
 **Date:** 2026-05-01
 **Direction:** Brutalist-Tech / Light (Linear-style adapted for a marketing agency that also builds software)
 **References:** Vercel, Resend, Stripe Press, Linear (light variant)
-**Live:** https://nexem.at — repo `tobiasunt/nexem-website`, deployed via GitHub Pages on `main`
+**Live:** https://nexem.at — repo `unt-hq/nexem-website`, deployed via GitHub Pages on `main`
 
 ## Aesthetic Direction
 
