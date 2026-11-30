@@ -1,0 +1,57 @@
+# Pflicht-Pruefung fuer jeden PR auf main. Der Job-Name "pruefung" ist im Ruleset Pflicht:
+# nur zusammen mit dem Ruleset umbenennen, sonst haelt ein Status, der nie kommt, jeden PR auf.
+name: pruefung
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefung-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pruefung:
+    name: pruefung
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASIS: ${{ github.event.pull_request.base.sha }}
+      KOPF: ${{ github.event.pull_request.head.sha }}
+      # Pruefsummen aus den Release-Seiten (gitleaks_8.30.1_checksums.txt, lychee-x86_64-unknown-linux-gnu.tar.gz.sha256)
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      LYCHEE_VERSION: "0.24.2"
+      LYCHEE_SHA256: "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Werkzeuge laden (feste Version, Pruefsumme)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w"
+          laden() { curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors --connect-timeout 20 --max-time 300 "$@"; }
+          laden -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          laden -o lychee.tar.gz "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  lychee.tar.gz" | sha256sum -c -
+          tar -xzf lychee.tar.gz --strip-components=1 lychee-x86_64-unknown-linux-gnu/lychee
+          ./gitleaks version
+          ./lychee --version
+
+      - name: Geheimnis-Scan (alle Commits des PR)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/w/gitleaks" git --redact --no-banner --ignore-gitleaks-allow --log-opts="${BASIS}..${KOPF}" .
+
+      - name: Interne Links und Dateien vorhanden
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/w/lychee" --offline --no-progress --include-fragments --root-dir "$GITHUB_WORKSPACE" './**/*.html'
