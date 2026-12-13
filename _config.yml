@@ -1,0 +1,11 @@
+# GitHub Pages baut die Seite mit Jekyll. Die HTML-, CSS- und Bilddateien haben keine Front Matter
+# und werden darum unverändert kopiert. Hier ausgenommen ist, was nur für Agenten und Entwicklung da ist:
+# diese Dateien bleiben im Repo, werden aber nicht unter der Domain ausgeliefert.
+# Dateien und Ordner mit Punkt oder Unterstrich am Anfang (etwa .github, .gitignore) nimmt Jekyll von selbst aus.
+exclude:
+  - CLAUDE.md
+  - AGENTS.md
+  - README.md
+  - docs/
+# Kein Theme: sonst legt Pages zusätzlich /assets/css/style.css an.
+theme: null
