@@ -1,6 +1,11 @@
 # nexem-website
 
-Statische Website ohne Build: die Dateien in diesem Repo sind die Seite. GitHub Pages liefert sie aus `main` aus, die Domain steht in `CNAME`. Alles, was hier liegt, ist auch unter der Domain abrufbar.
+Statische Website: die HTML-, CSS- und Bilddateien in diesem Repo sind die Seite. GitHub Pages baut sie aus `main` mit Jekyll ohne Theme, die Domain steht in `CNAME`. Die Seitendateien haben keine Front Matter und werden darum unverändert kopiert.
+
+## Was unter der Domain abrufbar ist
+- Alles im Repo außer Dateien und Ordnern mit Punkt oder Unterstrich am Anfang und außer der Liste `exclude` in `_config.yml` (diese Datei, `AGENTS.md`, `README.md`, `docs/`). Auf github.com bleibt alles lesbar, das Repo ist öffentlich.
+- Eine neue Datei, die nur für Agenten oder Entwicklung da ist, kommt in dieselbe Liste. Eine Markdown-Datei außerhalb der Liste liefert Pages als HTML-Seite aus.
+- Seitendateien bekommen keine Front Matter (`---` am Anfang): sonst verarbeitet Jekyll sie.
 
 ## Arbeitsweg (seit 30.11.2026)
 - Jede Änderung auf einem eigenen Zweig `<agent>/<thema>` in einer eigenen Arbeitskopie, nie direkt auf `main`.
